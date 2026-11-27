@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(.*)\\.(jpg|jpeg|JPG|JPEG|png|webp|svg|ico)",
+      "source": "/(.*)\\.(jpg|jpeg|JPG|JPEG|png|webp|svg|ico|mp3)",
       "headers": [
         {
           "key": "Cache-Control",

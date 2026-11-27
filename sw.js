@@ -1,4 +1,4 @@
-const CACHE_NAME = "ramu-sangeetha-v1";
+const CACHE_NAME = "ramu-sangeetha-v2";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const PRECACHE_ASSETS = [
   "./download.jpg",
   "./nolook-web.jpg",
   "./nightbg.jpeg",
-  "./sitting.jpeg"
+  "./sitting.jpeg",
+  "./bgaudio.mp3"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,16 +32,17 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET") return;
+  if (request.method !== "GET" || request.headers.has("range")) return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isImage =
+  const isMedia =
     request.destination === "image" ||
-    /\.(?:jpe?g|png|webp|gif|svg|ico)$/i.test(url.pathname);
+    request.destination === "audio" ||
+    /\.(?:jpe?g|png|webp|gif|svg|ico|mp3)$/i.test(url.pathname);
 
-  if (isImage) {
+  if (isMedia) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

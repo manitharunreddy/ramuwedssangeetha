@@ -393,6 +393,7 @@
         </a>
     </section>
   </main>
+  <audio id="bgAudio" src="./bgaudio.mp3#t=10" preload="auto"></audio>
   <script>
     const target = new Date("2026-12-02T10:21:00+05:30").getTime();
     function tick() {
@@ -675,6 +676,46 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+
+    (function initBgAudio() {
+      const audio = document.getElementById("bgAudio");
+      if (!audio) return;
+
+      const START_SEC = 10;
+      audio.volume = 0.65;
+
+      function seekToStart() {
+        if (audio.readyState < 1) return;
+        const targetTime = Number.isFinite(audio.duration)
+          ? Math.min(START_SEC, Math.max(0, audio.duration - 0.5))
+          : START_SEC;
+        if (audio.currentTime < targetTime) {
+          audio.currentTime = targetTime;
+        }
+      }
+
+      audio.addEventListener("loadedmetadata", seekToStart, { once: true });
+
+      audio.addEventListener("ended", () => {
+        audio.currentTime = START_SEC;
+        audio.play().catch(() => {});
+      });
+
+      seekToStart();
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          document.addEventListener(
+            "click",
+            () => {
+              seekToStart();
+              audio.play().catch(() => {});
+            },
+            { once: true }
+          );
+        });
+      }
+    })();
   </script>
 </body>
 
