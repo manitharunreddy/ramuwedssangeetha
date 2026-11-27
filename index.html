@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7efe2" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" as="image" href="./download.jpg" />
+  <link rel="preload" as="image" href="./nolook-web.jpg" />
+  <link rel="preload" as="image" href="./nightbg.jpeg" />
+  <link rel="preload" as="image" href="./sitting.jpeg" />
   <title>Ramu & Sangeetha | Wedding Invitation</title>
   <style>
     :root {
@@ -330,23 +334,23 @@
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Couple photos">
         <div class="carousel-track" id="carouselTrack">
           <div class="carousel-slide">
-            <img class="carousel-bg" src="./download.jpg" alt="" aria-hidden="true" />
-            <img class="carousel-img" src="./download.jpg" alt="Ramu and Sangeetha wedding couple photo" />
+            <img class="carousel-bg" src="./download.jpg" alt="" aria-hidden="true" decoding="async" />
+            <img class="carousel-img" src="./download.jpg" alt="Ramu and Sangeetha wedding couple photo" decoding="async" />
           </div>
           <div class="carousel-slide">
-            <img class="carousel-bg" src="./nolook-web.jpg" alt="" aria-hidden="true"
+            <img class="carousel-bg" src="./nolook-web.jpg" alt="" aria-hidden="true" decoding="async"
               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./nolook.JPEG';}" />
             <img class="carousel-img" src="./nolook-web.jpg" alt="Ramu and Sangeetha candid couple portrait"
-              loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./nolook.JPEG';}" />
+              decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./nolook.JPEG';}" />
           </div>
           <div class="carousel-slide">
-            <img class="carousel-bg" src="./nightbg.jpeg" alt="" aria-hidden="true" />
+            <img class="carousel-bg" src="./nightbg.jpeg" alt="" aria-hidden="true" decoding="async" />
             <img class="carousel-img" src="./nightbg.jpeg" alt="Ramu and Sangeetha evening rain portrait"
-              loading="lazy" />
+              decoding="async" />
           </div>
           <div class="carousel-slide">
-            <img class="carousel-bg" src="./sitting.jpeg" alt="" aria-hidden="true" />
-            <img class="carousel-img" src="./sitting.jpeg" alt="Ramu and Sangeetha seated together" loading="lazy" />
+            <img class="carousel-bg" src="./sitting.jpeg" alt="" aria-hidden="true" decoding="async" />
+            <img class="carousel-img" src="./sitting.jpeg" alt="Ramu and Sangeetha seated together" decoding="async" />
           </div>
         </div>
         <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
@@ -659,6 +663,18 @@
       triggerBurst();
       setInterval(triggerBurst, burstInterval);
     })();
+
+    document.querySelectorAll(".carousel-img").forEach((img) => {
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 
