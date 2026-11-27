@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7efe2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Ramu & Sangeetha | Wedding Invitation</title>
+  <style>
+    :root {
+      --gold: #a77b35;
+      --deep: #563d2a;
+      --muted: #806d59;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f2e8d8;
+      color: var(--deep);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 24px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 15%,
+          #fffdf8,
+          #f7efe2 48%,
+          #ead9bf);
+    }
+
+    .invite {
+      width: min(760px, 100%);
+      text-align: center;
+      padding: clamp(28px, 6vw, 60px) clamp(18px, 6vw, 60px);
+      background: rgba(255, 252, 245, 0.96);
+      border: 1px solid #c7a66c;
+      outline: 1px solid #d9c49e;
+      outline-offset: -9px;
+      box-shadow: 0 18px 55px #765b3320;
+    }
+
+    .kicker {
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font:
+        11px Arial,
+        sans-serif;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 25px;
+      margin: 16px 0;
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 72px);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 12px 0;
+      color: #68452b;
+    }
+
+    .amp {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.72em;
+    }
+
+    .carousel {
+      position: relative;
+      width: min(440px, 94%);
+      aspect-ratio: 4 / 5;
+      margin: 24px auto 12px;
+      border: 7px solid #fffaf1;
+      outline: 1px solid #c7a66c;
+      box-shadow: 0 10px 28px #765b3325;
+      background: #efe4d0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-bg {
+      position: absolute;
+      inset: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
+      object-fit: cover;
+      filter: blur(18px) brightness(0.86);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .carousel-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #d9c49e;
+      background: rgba(255, 250, 241, 0.85);
+      color: var(--deep);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      background: #fffaf1;
+    }
+
+    .carousel-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .carousel-btn.prev {
+      left: 10px;
+    }
+
+    .carousel-btn.next {
+      right: 10px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 18px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #d7c39d;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      background: var(--gold);
+    }
+
+    .petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      transition: opacity 1.1s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-track {
+        transition: none;
+      }
+
+      .petal-canvas {
+        display: none;
+      }
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 20px auto;
+      max-width: 520px;
+    }
+
+    .rule {
+      width: 100px;
+      height: 1px;
+      background: var(--gold);
+      margin: 23px auto;
+    }
+
+    .date {
+      font-size: clamp(23px, 5vw, 34px);
+      color: #79552d;
+      margin: 10px 0;
+    }
+
+    .time {
+      font:
+        14px Arial,
+        sans-serif;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 26px auto;
+    }
+
+    .unit {
+      min-width: 78px;
+      padding: 12px 9px;
+      border: 1px solid #d7c39d;
+      background: #fffaf1;
+    }
+
+    .unit strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 400;
+      color: #805b2c;
+    }
+
+    .unit span {
+      font:
+        10px Arial,
+        sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 400;
+      color: #805b2c;
+      margin: 25px 0 8px;
+    }
+
+    .map {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 22px;
+      background: #78572f;
+      color: #fff9ef;
+      text-decoration: none;
+      font:
+        12px Arial,
+        sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-style: italic;
+      color: #94754a;
+      font-size: 17px;
+    }
+
+    .credit {
+      display: inline-block;
+      margin-top: 10px;
+      font:
+        12px Arial,
+        sans-serif;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .credit:hover {
+      color: var(--gold);
+    }
+
+    .credit .heart {
+      color: #b85c63;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="petals" class="petal-canvas" aria-hidden="true"></canvas>
+  <main class="page">
+    <section class="invite">
+      <div class="kicker">Together with our families</div>
+      <div class="ornament">❧ ✧ ❧</div>
+      <div class="kicker">Request the pleasure of your presence</div>
+      <h1>Ramu <span class="amp">&</span><br />Sangeetha</h1>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Couple photos">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img class="carousel-bg" src="./download.jpg" alt="" aria-hidden="true" />
+            <img class="carousel-img" src="./download.jpg" alt="Ramu and Sangeetha wedding couple photo" />
+          </div>
+          <div class="carousel-slide">
+            <img class="carousel-bg" src="./nolook-web.jpg" alt="" aria-hidden="true"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./nolook.JPEG';}" />
+            <img class="carousel-img" src="./nolook-web.jpg" alt="Ramu and Sangeetha candid couple portrait"
+              loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./nolook.JPEG';}" />
+          </div>
+          <div class="carousel-slide">
+            <img class="carousel-bg" src="./nightbg.jpeg" alt="" aria-hidden="true" />
+            <img class="carousel-img" src="./nightbg.jpeg" alt="Ramu and Sangeetha evening rain portrait"
+              loading="lazy" />
+          </div>
+          <div class="carousel-slide">
+            <img class="carousel-bg" src="./sitting.jpeg" alt="" aria-hidden="true" />
+            <img class="carousel-img" src="./sitting.jpeg" alt="Ramu and Sangeetha seated together" loading="lazy" />
+          </div>
+        </div>
+        <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots" aria-label="Choose a photo"></div>
+      <div class="subtitle">
+        With joy in our hearts, we invite you to celebrate the beginning of
+        our forever.
+      </div>
+      <div class="rule"></div>
+      <div class="date">02 December 2026</div>
+      <div5class="time">Wedding Muhurtham · 10:51 AM</div>
+        <div class="countdown">
+          <div class="unit"><strong id="days">--</strong><span>Days</span></div>
+          <div class="unit">
+            <strong id="hours">--</strong><span>Hours</span>
+          </div>
+          <div class="unit">
+            <strong id="minutes">--</strong><span>Minutes</span>
+          </div>
+          <div class="unit">
+            <strong id="seconds">--</strong><span>Seconds</span>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="section-title">Wedding Venue</div>
+        <div class="subtitle">
+          Join us to bless the couple on their special day.
+        </div>
+        <a class="map"
+          href="https://www.google.com/maps/search/?api=1&query=VP3F%2BGMM%20Shivasai%20A%2FC%20Gardens%20Function%20Hall%20Telangana%20505330"
+          target="_blank" rel="noopener">View Venue on Google Maps</a>
+        <div class="footer">Your presence will make our day more special</div>
+        <div class="ornament">❧ ✧ ❧</div>
+        <a class="credit" href="https://manitharunreddy.in" target="_blank" rel="noopener noreferrer" aria-label="Made with love by manitharunreddy">
+          Made with <span class="heart" aria-hidden="true">♥</span> by manitharunreddy
+        </a>
+    </section>
+  </main>
+  <script>
+    const target = new Date("2026-12-02T10:21:00+05:30").getTime();
+    function tick() {
+      let d = target - Date.now();
+      if (d <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(
+          (x) => (document.getElementById(x).textContent = "00"),
+        );
+        return;
+      }
+      const v = {
+        days: Math.floor(d / 86400000),
+        hours: Math.floor((d % 86400000) / 3600000),
+        minutes: Math.floor((d % 3600000) / 60000),
+        seconds: Math.floor((d % 60000) / 1000),
+      };
+      Object.entries(v).forEach(
+        ([k, n]) =>
+        (document.getElementById(k).textContent = String(n).padStart(
+          2,
+          "0",
+        )),
+      );
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    (function initCarousel() {
+      const carousel = document.querySelector(".carousel");
+      const track = document.getElementById("carouselTrack");
+      const dotsWrap = document.getElementById("carouselDots");
+      const slides = Array.from(track.children);
+      let index = 0;
+      let timer = null;
+      let startX = null;
+
+      const dots = slides.map((_, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "carousel-dot" + (i === 0 ? " active" : "");
+        btn.setAttribute("aria-label", `Photo ${i + 1} of ${slides.length}`);
+        btn.addEventListener("click", () => {
+          goTo(i);
+          restart();
+        });
+        dotsWrap.appendChild(btn);
+        return btn;
+      });
+
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, di) => d.classList.toggle("active", di === index));
+      }
+
+      function start() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        stop();
+        timer = setInterval(() => goTo(index + 1), 2000);
+      }
+
+      function stop() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function restart() {
+        stop();
+        start();
+      }
+
+      carousel.querySelector(".prev").addEventListener("click", () => {
+        goTo(index - 1);
+        restart();
+      });
+
+      carousel.querySelector(".next").addEventListener("click", () => {
+        goTo(index + 1);
+        restart();
+      });
+
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      carousel.addEventListener("focusin", stop);
+      carousel.addEventListener("focusout", start);
+
+      carousel.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        stop();
+      }, { passive: true });
+
+      carousel.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) {
+          goTo(dx < 0 ? index + 1 : index - 1);
+        }
+        start();
+      }, { passive: true });
+
+      carousel.setAttribute("tabindex", "0");
+      carousel.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          goTo(index - 1);
+          restart();
+        } else if (e.key === "ArrowRight") {
+          goTo(index + 1);
+          restart();
+        }
+      });
+
+      start();
+    })();
+
+    (function initPetals() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("petals");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const palette = [
+        ["#f6c4cc", "#e49aa7"],
+        ["#fde3d6", "#efc0aa"],
+        ["#fff8e7", "#eddcb7"],
+        ["#f7d07a", "#dfa742"]
+      ];
+
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      const petals = [];
+      const burstInterval = 5000;
+      const spawnWindow = 2200;
+      let burstStart = performance.now();
+      let lastTime = burstStart;
+      let spawnCarry = 0;
+      let rafId = null;
+
+      function spawnPetal(initialBurst) {
+        const fromLeft = Math.random() < 0.5;
+        const sideBand = width * (0.04 + Math.random() * 0.30);
+        const x = fromLeft ? sideBand - 20 : width - sideBand + 20;
+        const y = initialBurst
+          ? -30 + Math.random() * (height * 0.22)
+          : -25 + Math.random() * (height * 0.14);
+
+        const toCenter = (width * 0.5 - x) / Math.max(width * 0.5, 1);
+        const speedInward = (1.1 + Math.random() * 1.4) * (0.65 + Math.abs(toCenter));
+
+        const colors = palette[Math.floor(Math.random() * palette.length)];
+        petals.push({
+          x,
+          y,
+          vx: (fromLeft ? 1 : -1) * speedInward + (Math.random() - 0.5) * 0.4,
+          vy: 1.5 + Math.random() * 1.8,
+          size: 7 + Math.random() * 8,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.06,
+          flip: Math.random() * Math.PI * 2,
+          vFlip: 0.04 + Math.random() * 0.06,
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: 0.35 + Math.random() * 0.55,
+          alpha: 0.78 + Math.random() * 0.22,
+          c1: colors[0],
+          c2: colors[1]
+        });
+      }
+
+      function drawPetal(p) {
+        const fadeOut = p.y > height * 0.78
+          ? Math.max(0, 1 - (p.y - height * 0.78) / (height * 0.24))
+          : 1;
+        if (fadeOut <= 0) return;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const scaleY = 0.35 + 0.65 * Math.abs(Math.cos(p.flip));
+        ctx.scale(1, scaleY);
+        ctx.globalAlpha = p.alpha * fadeOut;
+
+        const s = p.size;
+        const grad = ctx.createLinearGradient(-s, -s * 0.5, s, s * 0.6);
+        grad.addColorStop(0, p.c1);
+        grad.addColorStop(1, p.c2);
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.9);
+        ctx.bezierCurveTo(s * 0.95, -s * 0.55, s * 0.9, s * 0.55, 0, s * 0.85);
+        ctx.bezierCurveTo(-s * 0.9, s * 0.55, -s * 0.95, -s * 0.55, 0, -s * 0.9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function frame(now) {
+        const elapsed = now - burstStart;
+        const dt = Math.min((now - lastTime) / 16.67, 2.5);
+        lastTime = now;
+
+        if (!document.hidden && elapsed < spawnWindow) {
+          const rate = width < 600 ? 0.38 : 0.58;
+          spawnCarry += rate * dt;
+          while (spawnCarry >= 1) {
+            spawnPetal(false);
+            spawnCarry -= 1;
+          }
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        const mid = width * 0.5;
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          const pullToCenter = (mid - p.x) * 0.00055;
+          p.vx = p.vx * 0.992 + pullToCenter * dt;
+          p.swayPhase += 0.045 * dt;
+          p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vRot * dt;
+          p.flip += p.vFlip * dt;
+
+          if (p.y > height + 30) {
+            petals.splice(i, 1);
+            continue;
+          }
+          drawPetal(p);
+        }
+
+        if (petals.length > 0 || elapsed < spawnWindow) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+          rafId = null;
+        }
+      }
+
+      function triggerBurst() {
+        if (document.hidden) return;
+        burstStart = performance.now();
+        lastTime = burstStart;
+        spawnCarry = 0;
+        const initialCount = width < 600 ? 24 : 38;
+        for (let i = 0; i < initialCount; i++) {
+          spawnPetal(true);
+        }
+        if (!rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      triggerBurst();
+      setInterval(triggerBurst, burstInterval);
+    })();
+  </script>
+</body>
+
+</html>
