@@ -393,7 +393,7 @@
         </a>
     </section>
   </main>
-  <audio id="bgAudio" src="./bgaudio.mp3#t=10" preload="auto"></audio>
+  <audio id="bgAudio" preload="auto"></audio>
   <script>
     const target = new Date("2026-12-02T10:21:00+05:30").getTime();
     function tick() {
@@ -681,37 +681,83 @@
       const audio = document.getElementById("bgAudio");
       if (!audio) return;
 
-      const START_SEC = 10;
-      audio.volume = 0.65;
+      const tracks = [
+        "./bgaudio.mp3",
+        "./bgaudio1.mp3",
+        "./bgaudio2.mp3",
+        "./bgaudio3.mp3"
+      ];
+      let currentIndex = -1;
 
-      function seekToStart() {
-        if (audio.readyState < 1) return;
-        const targetTime = Number.isFinite(audio.duration)
-          ? Math.min(START_SEC, Math.max(0, audio.duration - 0.5))
-          : START_SEC;
-        if (audio.currentTime < targetTime) {
-          audio.currentTime = targetTime;
+      function pickNextIndex() {
+        if (tracks.length <= 1) return 0;
+        let next = Math.floor(Math.random() * tracks.length);
+        if (next === currentIndex) {
+          next = (next + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length;
         }
+        return next;
       }
 
-      audio.addEventListener("loadedmetadata", seekToStart, { once: true });
+      function loadRandomTrack() {
+        currentIndex = pickNextIndex();
+        audio.src = tracks[currentIndex];
+      }
+
+      audio.muted = false;
+      audio.volume = 0.8;
+      loadRandomTrack();
 
       audio.addEventListener("ended", () => {
-        audio.currentTime = START_SEC;
+        loadRandomTrack();
         audio.play().catch(() => {});
       });
 
-      seekToStart();
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          document.addEventListener(
-            "click",
-            () => {
-              seekToStart();
-              audio.play().catch(() => {});
-            },
-            { once: true }
+      const events = [
+        "pointerdown",
+        "pointerup",
+        "touchstart",
+        "touchmove",
+        "touchend",
+        "mousedown",
+        "mouseup",
+        "click",
+        "wheel",
+        "scroll",
+        "keydown"
+      ];
+      let pending = false;
+
+      function cleanup() {
+        events.forEach((ev) =>
+          window.removeEventListener(ev, startAudio, { capture: true })
+        );
+      }
+
+      function startAudio() {
+        if (!audio.paused) {
+          cleanup();
+          return;
+        }
+        if (pending) return;
+        pending = true;
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            pending = false;
+            cleanup();
+          }).catch(() => {
+            pending = false;
+          });
+        } else {
+          pending = false;
+        }
+      }
+
+      const initial = audio.play();
+      if (initial && typeof initial.then === "function") {
+        initial.catch(() => {
+          events.forEach((ev) =>
+            window.addEventListener(ev, startAudio, { passive: true, capture: true })
           );
         });
       }
